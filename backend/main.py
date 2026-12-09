@@ -7,7 +7,11 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    # 本地开发用正则放行 localhost / 127.0.0.1 的任意端口：
+    # Next 发现 3000 被占用时会自动跳到 3001、3002……，写死端口每次都要回来改白名单，
+    # 而且 localhost 和 127.0.0.1 在浏览器眼里本来就是两个不同的 Origin。
+    # 上线时把这段换成写死的域名，别把整条正则带上去。
+    allow_origin_regex=r"^http://(localhost|127\.0\.0\.1):\d+$",
     allow_methods=["GET", "POST"],
 )
 
